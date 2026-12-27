@@ -109,10 +109,12 @@ def _rekey(st, old, new):
 
 
 def rename_copy(dst, new_name, local_shared=False):
-    """Gives a copied scenario folder its own name in scenario.xml and scenarioInfo.xml (the game menu reads the latter;
-    with the base's name the copy does not show up). local_shared: shared data paths point inside the folder."""
+    """Gives a copied scenario folder its own name in scenario.xml, scenarioInfo.xml (the game menu reads it; with the
+    base's name the copy does not show up) and game.xml (strScenario: the game finds the Scenario object, with its shared
+    data, by that name; with the base's name the copy would use the base's). local_shared: shared data paths point inside the folder."""
     _pin_country_descriptions(dst)
-    for fn in ('scenario.xml', 'scenarioInfo.xml'):
+    names = ('strName', 'strDisplayName')
+    for fn, keys in (('scenario.xml', names), ('scenarioInfo.xml', names), ('game.xml', ('strScenario',))):
         f = os.path.join(dst, fn)
         if not os.path.exists(f):
             continue
@@ -122,7 +124,7 @@ def rename_copy(dst, new_name, local_shared=False):
             # stops on "Failed to open file .../sharedData.xml")
             raw = re.sub(r'(name="fileSharedData" value=")[^"]*[\\/]([^"\\/]+)(")',
                          lambda m: m.group(1) + m.group(2) + m.group(3) if os.path.exists(os.path.join(dst, m.group(2))) else m.group(0), raw)
-        for k in ('strName', 'strDisplayName'):
+        for k in keys:
             raw = re.sub(r'(name="%s" value=")[^"]*(")' % k, lambda m: m.group(1) + xml_attr(new_name) + m.group(2), raw, count=1)
         open(f, 'wb').write(raw.encode('utf-8'))
 
