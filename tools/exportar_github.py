@@ -118,6 +118,7 @@ def main():
         if f.endswith('.py') and f not in SKIP_PY:
             os.makedirs(os.path.join(OUT, 'tools'), exist_ok=True)
             shutil.copy2(os.path.join(HERE, f), os.path.join(OUT, 'tools', f)); n += 1
+    shutil.copy2(os.path.join(HERE, 'README.md'), os.path.join(OUT, 'tools', 'README.md'))
     shutil.copytree(os.path.join(HERE, 'editor'), os.path.join(OUT, 'tools', 'editor'), ignore=shutil.ignore_patterns('__pycache__'))
     shutil.copytree(os.path.join(HERE, 'data'), os.path.join(OUT, 'tools', 'data'))
     shutil.copytree(os.path.join(ROOT, 'skill'), os.path.join(OUT, 'skill'))   # skill de Claude Code

@@ -6,6 +6,7 @@ plus HTML pages, also packaged as `MHEditor.exe` (pywebview + PyInstaller).
 ## Layout
 | Path | What |
 |---|---|
+| `tools/README.md` | what every file of `tools/` does |
 | `tools/editor_server.py` | HTTP server and every `/api/...` route (map editor, scenario editor, images) |
 | `tools/editor_core.py` | regionpack project: regions, topology, save/install, changelog |
 | `tools/scenario_core.py` | scenario store (XML files of a scenario), tabs, options, validation, save |
