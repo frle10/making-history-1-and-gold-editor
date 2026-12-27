@@ -265,10 +265,11 @@ def info():
 
 
 def load_choice():
+    """The remembered game if it is installed; otherwise the first installed one (MH1 before Gold), or 'mh1' if none is."""
     k = _choice_file().get('game')
     if k in GAMES and installed(k):
         return k
-    return 'mh1'
+    return next((k for k in GAMES if installed(k)), 'mh1')
 
 
 def select(key, remember=True):
