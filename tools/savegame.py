@@ -1,6 +1,6 @@
 """Making History saved games (.mlc): reading and conversion into a new version of the scenario.
 
-Format (reverse engineered, see ESCENARIOS_NOTAS.md «Partidas guardadas»):
+Format (reverse engineered, see docs/formats/ESCENARIOS_NOTAS.md «Partidas guardadas»):
   fixed 0xA28-byte header (version, turn, time, 512-byte UTF-16 texts) + a zlib block with the game's
   objects serialized in binary: object = <marker u32> <type u32> <id u32> <no. of properties u32>, property =
   <id u32> <0 u32> <-1 i32> <value>. Type/property numbers are those of this engine version: types are

@@ -5,7 +5,7 @@
   islands  new islands: sandy land with a shallow-water halo, like Bermuda
   unring   island region polygons: the dark outline stuck to the coast is removed (the line follows the polygon)
 
-Works on all affected tiles (raw DXT5, see MAPA_FORMATO.md) and their 4 mipmaps,
+Works on all affected tiles (raw DXT5, see docs/formats/MAPA_FORMATO.md) and their 4 mipmaps,
 recompressing only the 4x4 blocks that change.
 
 Usage:

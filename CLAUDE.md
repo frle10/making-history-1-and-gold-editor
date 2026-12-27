@@ -19,6 +19,8 @@ The rest of this file covers what is specific to this fork.
 - GitHub rejects direct pushes to `main`: every change goes through a PR to this fork's `main`. Always pass `--repo frle10/making-history-1-and-gold-editor` to `gh pr create` and `gh pr merge`.
 - Send nothing to the original project unless the user asks for it.
 - Merge with a merge commit and keep the branch: it is reused for the PR to the original project.
+- This fork keeps the changelogs in `docs/changelog/` and the format notes in `docs/formats/`; upstream has them in the root. After
+  merging an upstream release, move its new `CHANGELOG_*.md` there and update `body_path` in `build.yml`.
 - `.mcp.json` and `.claude/` are local only (ignored through `.git/info/exclude`). Do not commit them.
 
 ## Testing

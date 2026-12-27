@@ -777,6 +777,6 @@ game log if the game was involved.
 - **For AI assistants**: the release zip contains `MHEditor\LLM_GUIDE\`. Point your assistant to `LLM_GUIDE\SKILL.md` first
   (in the source repository: [skill/making-history-modding/SKILL.md](skill/making-history-modding/SKILL.md)). It covers the
   same tasks with command-line tools and the editor's HTTP API.
-- Feature history: `CHANGELOG_*.md` in the repository.
+- Feature history: `docs/changelog/CHANGELOG_*.md` in the repository.
 - Community, news and regionpacks: [Discord](https://discord.com/invite/gFJyCjWEnr) and the
   [GameBanana hub](https://gamebanana.com/games/6530) (**GameBanana Hub** button).

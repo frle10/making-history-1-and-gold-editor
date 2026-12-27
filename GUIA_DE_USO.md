@@ -753,6 +753,6 @@ del juego si el juego tuvo que ver.
 - **Para asistentes de IA**: el zip de la versión trae `MHEditor\LLM_GUIDE\`. Indica a tu asistente que lea primero
   `LLM_GUIDE\SKILL.md` (en el repositorio: [skill/making-history-modding/SKILL.md](skill/making-history-modding/SKILL.md)).
   Cubre las mismas tareas con herramientas de línea de comandos y la API HTTP del editor.
-- Historial de novedades: los `CHANGELOG_*.md` del repositorio.
+- Historial de novedades: los `docs/changelog/CHANGELOG_*.md` del repositorio.
 - Comunidad, noticias y regionpacks: [Discord](https://discord.com/invite/gFJyCjWEnr) y el
   [hub de GameBanana](https://gamebanana.com/games/6530) (botón **GameBanana Hub**).

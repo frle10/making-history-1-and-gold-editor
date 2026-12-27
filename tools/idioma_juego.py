@@ -35,7 +35,7 @@ def _read(root, sub):
         return None
 
 
-USER = r'Software\Muzzy Lane Software'      # the game reads HKCU\Software\Muzzy Lane Software\<key>\Locale first (GOLD_NOTAS.md)
+USER = r'Software\Muzzy Lane Software'      # the game reads HKCU\Software\Muzzy Lane Software\<key>\Locale first (docs/formats/GOLD_NOTAS.md)
 
 
 def current_language(game):
