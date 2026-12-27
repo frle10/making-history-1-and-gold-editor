@@ -233,6 +233,19 @@ def run(a, scratch):
         assert len(v['issues']) <= 100 and 'list_id' in v
         c.call('check_conversion', scenario=name)
         print('read-only tools: ok (%s: %d errors, %d warnings)' % (name, v['errors'], v['warnings']))
+        # files changed on disk by another program: read again, without a discard
+        for f in sorted(os.listdir(os.path.join(scen, name))):
+            f = os.path.join(scen, name, f)
+            raw = open(f, 'rb').read() if f.endswith('.xml') else b''
+            if summ['cities'] and b'type="City"' in raw:
+                open(f, 'wb').write(raw.replace(b'type="City"', b'type="CityGone"', 1))
+                assert c.call('scenario_summary', scenario=name)['cities'] == summ['cities'] - 1, 'old data after a change on disk'
+                open(f, 'wb').write(raw)
+                assert c.call('scenario_summary', scenario=name)['cities'] == summ['cities'], 'old data after a change on disk'
+                print('changed on disk: ok (%s)' % os.path.basename(f))
+                break
+        else:
+            print('SKIP changed on disk: %s has no cities' % name)
         # guards: names only, confinement, confirm, GUI-open scenario
         for bad in ('..\\%s' % name, '../x', os.path.join(scen, name)):
             c.call('scenario_summary', ok=False, scenario=bad)
