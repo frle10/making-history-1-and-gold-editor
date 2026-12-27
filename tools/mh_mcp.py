@@ -81,8 +81,6 @@ def _load():
     E, gamepaths, scenario_core, editor_core, scenario_i18n = editor_server, G, SC, EC, I
     I.lang = lambda: 'en'    # messages for the AI in English where scenario_i18n knows them
     g = ARGS.juego or G.load_choice()
-    if not ARGS.juego and not G.installed(g):      # load_choice says mh1 when nothing is saved: take the game that is installed
-        g = next((k for k in G.GAMES if G.installed(k)), g)
     try:
         _use(g)
     except ValueError as e:
