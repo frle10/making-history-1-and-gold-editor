@@ -121,6 +121,7 @@ def main():
     shutil.copytree(os.path.join(HERE, 'editor'), os.path.join(OUT, 'tools', 'editor'), ignore=shutil.ignore_patterns('__pycache__'))
     shutil.copytree(os.path.join(HERE, 'data'), os.path.join(OUT, 'tools', 'data'))
     shutil.copytree(os.path.join(ROOT, 'skill'), os.path.join(OUT, 'skill'))   # skill de Claude Code
+    shutil.copytree(os.path.join(ROOT, 'tests'), os.path.join(OUT, 'tests'), ignore=shutil.ignore_patterns('__pycache__'))
     for f in DOCS + LAUNCHERS:
         if os.path.exists(os.path.join(ROOT, f)):
             os.makedirs(os.path.dirname(os.path.join(OUT, f)) or OUT, exist_ok=True)

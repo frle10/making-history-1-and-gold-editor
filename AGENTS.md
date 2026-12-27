@@ -25,6 +25,8 @@ plus HTML pages, also packaged as `MHEditor.exe` (pywebview + PyInstaller).
 pip install -r requirements.txt
 python tools/editor_server.py --no-abrir --puerto 8765
 ```
+Unit tests, in `tests/`, need neither the game nor its files: `python -m unittest discover -s tests -t .`
+
 **Never test against the real game files.** Copy scenarios to a scratch folder and start a second server on it:
 ```
 python tools/editor_server.py --proyecto <scratch>/proyecto --respaldo <scratch>/respaldo --escenarios <scratch>/escen --no-abrir --puerto 8768
