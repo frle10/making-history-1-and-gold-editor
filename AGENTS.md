@@ -31,8 +31,8 @@ python tools/editor_server.py --proyecto <scratch>/proyecto --respaldo <scratch>
 ```
 The server only accepts localhost Host/Origin, and every POST needs the header `X-MH-Token` (the pages get it injected). For curl or scripts,
 start the server with `MH_API_TOKEN=<anything>` or read `logs/mheditor_token_<port>.txt`.
-Quick checks after editing: `python -c "import ast; ast.parse(open(F, encoding='utf-8').read())"` for Python, and extract the
-`<script>` blocks of a page into a file and run `node -e "new Function(src)"` for JavaScript.
+Quick check after editing: `python .github/check_syntax.py` (Python, JavaScript, the `<script>` blocks of the pages and JSON; needs
+Node.js). Every pull request runs it, plus the checks that need no game (`.github/workflows/checks.yml`).
 
 ## Rules the maintainer cares about
 - The editor writes to the game folder **only** on an explicit **Save** / **Install**; everything else stays in memory or in the project folder.

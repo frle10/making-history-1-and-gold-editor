@@ -1,0 +1,31 @@
+name: Checks
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    env:
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: python -m pip install -r requirements.txt
+      - name: Syntax
+        run: python .github/check_syntax.py
+      - name: Tolerant XML reader
+        run: python tools/xml_tolerant.py
+      - name: Population of new regions
+        run: python tools/check_new_region_population.py
+      - name: MCP server (protocol only, no game here)
+        run: python tools/check_mh_mcp.py
+      - name: Unit tests
+        if: hashFiles('tests/test_*.py') != ''
+        run: python -m unittest discover -s tests -t .
