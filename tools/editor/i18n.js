@@ -265,7 +265,7 @@
   function selector() {
     const sel = document.createElement('select');
     sel.title = 'Idioma del editor / Editor language';
-    sel.innerHTML = '<option value="es">Español</option><option value="en">English</option><option value="ru">Русский</option>';
+    sel.innerHTML = '<option value="en">English</option><option value="es">Español</option><option value="ru">Русский</option>';
     sel.value = lang();
     sel.onchange = async () => {
       try { localStorage.setItem('mh-lang', sel.value); } catch (e) {}

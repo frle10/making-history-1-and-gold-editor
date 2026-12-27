@@ -46,7 +46,7 @@ Si no encuentra un juego, su entrada en el selector **Juego** dice «(no instala
 - Selector **Juego** (grupo Ver del editor de mapa; arriba a la izquierda en el de escenarios): MH1 o Gold. Cada juego
   tiene sus propios proyectos de mapa y escenarios. Si el editor de escenarios tiene cambios sin guardar, te pide
   guardarlos o **Descartar y cambiar** antes.
-- Selector de idioma: Español / English / Русский (inglés por defecto). En el editor de mapa está en el grupo **Ver**; en las demás páginas,
+- Selector de idioma: English / Español / Русский (inglés por defecto). En el editor de mapa está en el grupo **Ver**; en las demás páginas,
   al final de la barra, a la derecha. La página se recarga en ese idioma. El menú de la ventana cambia de idioma la
   próxima vez que abras MHEditor.
 - El botón junto al selector de idioma cambia entre tema claro y oscuro.

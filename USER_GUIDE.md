@@ -45,7 +45,7 @@ If a game is not found, its entry in the **Game** (Juego) selector shows «(not 
 - **Game** selector (View group of the map editor, top left of the scenario editor): MH1 or Gold. Each game has its own
   map projects and scenarios. If the scenario editor has unsaved changes, the editor asks you to save them or
   **Discard and switch** (Descartar y cambiar) first.
-- Language selector: Español / English / Русский (English by default). In the map editor it is in the **View** (Ver) group of the bar; in the other pages,
+- Language selector: English / Español / Русский (English by default). In the map editor it is in the **View** (Ver) group of the bar; in the other pages,
   at the right end of the bar. The page reloads in that language. The menu bar of the window changes language the next
   time you start MHEditor.
 - The button next to the language selector switches between light and dark theme.
