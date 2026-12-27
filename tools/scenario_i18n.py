@@ -843,7 +843,7 @@ def _rx(shape):
 # the most specific (more fixed text) first: «{} es {}» must not swallow «Si {} es invadido, …»
 # (and those starting and ending with fixed text before those with a hole at one end: «{} propone … a {}» must not swallow ««…»: … (la IA elige esta, …)»)
 _SHAPES = [(_rx(es), es, en) for es, en in sorted(SHAPES, key=lambda x: (x[0].startswith('{}') + x[0].endswith('{}'), -len(x[0].replace('{}', ''))))]
-_LANG = [0.0, 'es']
+_LANG = [0.0, 'en']
 
 
 def lang():
@@ -852,7 +852,7 @@ def lang():
     try:
         m = os.path.getmtime(f)
         if m != _LANG[0]:
-            _LANG[0], _LANG[1] = m, json.load(open(f, encoding='utf-8')).get('lang', 'es')
+            _LANG[0], _LANG[1] = m, json.load(open(f, encoding='utf-8')).get('lang', 'en')
     except (OSError, ValueError):
         pass
     return _LANG[1]

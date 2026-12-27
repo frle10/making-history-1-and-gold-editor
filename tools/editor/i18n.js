@@ -1,4 +1,4 @@
-// Editors' language (Spanish / English). Translates interface texts on the fly:
+// Editors' language (English by default; the source texts are Spanish). Translates interface texts on the fly:
 // static texts, titles (tooltips), placeholders and whatever gets added to the page (MutationObserver).
 // Texts not in the dictionary stay in Spanish.
 (() => {
@@ -78,7 +78,7 @@
     [/^mín\. (.*)$/, 'min. $1'], [/^no: (.+)$/, (m, r) => 'no: ' + tr(r)],
     [/^Eventos con fecha y probabilidad \((\d+)\)$/, 'Dated events and their chance ($1)'],
   ];
-  const lang = () => { try { return localStorage.getItem('mh-lang') || 'es'; } catch (e) { return 'es'; } };
+  const lang = () => { try { return localStorage.getItem('mh-lang') || 'en'; } catch (e) { return 'en'; } };
   // full dictionary (i18n_en.json, generated with tools/i18n_extract.py): interface texts and server messages
   let PHRASE_RE = null, PHRASES = {}, SHAPES = [];
   // a language other than English (Russian…): the dictionary and patterns above are English; everything comes from i18n_<lang>.json

@@ -3,7 +3,7 @@
 // server reports it (GET /api/progress: saving the map, registering in scenarios, adapting…) and otherwise a time-based
 // estimate. Appears after 250 ms so fast operations don't flicker.
 (() => {
-  const EN = () => { try { return localStorage.getItem('mh-lang') === 'en'; } catch (e) { return false; } };
+  const EN = () => { try { return (localStorage.getItem('mh-lang') || 'en') === 'en'; } catch (e) { return true; } };
   const T = s => (window.mhTr ? window.mhTr(s) : s);
   const f0 = window.fetch.bind(window);
   let n = 0, timer = null, poll = null, bar = null, t0 = 0, shown = 0, local = '', server = null, serverCalls = 0;

@@ -2209,7 +2209,7 @@ async function reloadAll() {
     for (const R of keepMod) if (!R.layer) drawRegion(R);
     const again = selName && [...S.regions.values()].find(R => R.props.name === selName);
     if (again) select(again.props.index); else { $('#info').innerHTML = ''; refreshHandles(); }
-  }, (localStorage.getItem('mh-lang') || 'es') === 'en' ? 'Updating the map…' : 'Actualizando el mapa…');
+  }, (localStorage.getItem('mh-lang') || 'en') === 'en' ? 'Updating the map…' : 'Actualizando el mapa…');
 }
 
 // ------------------------------------------------------------------ barra
