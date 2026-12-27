@@ -13,7 +13,7 @@
   embargoes and reactions by event.
 - terrains / terrain_create / terrain_delete: terrain types (TerrainType of sharedData + stringTable text).
 
-Format analysed in ESCENARIOS_NOTAS.md («Eventos, decisiones e IA»).
+Format analysed in docs/formats/ESCENARIOS_NOTAS.md («Eventos, decisiones e IA»).
 """
 import copy
 import datetime

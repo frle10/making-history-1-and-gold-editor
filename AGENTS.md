@@ -19,7 +19,8 @@ plus HTML pages, also packaged as `MHEditor.exe` (pywebview + PyInstaller).
 | `tools/editor/escenario.html` | scenario editor page — served at `/scenario` (old `/escenario` still works) |
 | `tools/editor/imagenes.html` | image editor — `/images` |
 | `tools/editor/i18n.js`, `i18n_en.json` | UI translation: source strings are Spanish, English comes from the JSON |
-| `MAPA_FORMATO.md`, `ESCENARIOS_NOTAS.md`, `GOLD_NOTAS.md` | reverse-engineered formats (regions.bin, borders.brd, scenario XML) |
+| `docs/formats/` | reverse-engineered formats: `MAPA_FORMATO.md` (regions.bin, borders.brd), `ESCENARIOS_NOTAS.md` (scenario XML), `GOLD_NOTAS.md`, `REVERSING_NOTAS.md` |
+| `docs/changelog/` | what changed in each version |
 
 ## Run and test
 ```

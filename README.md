@@ -34,7 +34,7 @@ Made by Alejandro Víctor López Parra (@avlopezparra), 2026. **Version 4.4**.
   diplomacy, events...), clickable map layers, multi-select, create objects, validator with automatic fixes.
 - **Adapt**: moves a scenario to another regionpack, adding/removing the regions the game needs to load it.
 - **Images**: title, flags, icons, terrain background (with separate background/borders export).
-- English and Spanish UI. Documentation (Spanish): [EDITOR.md](EDITOR.md), map format: [MAPA_FORMATO.md](MAPA_FORMATO.md).
+- English and Spanish UI. Documentation (Spanish): [EDITOR.md](EDITOR.md), map format: [MAPA_FORMATO.md](docs/formats/MAPA_FORMATO.md).
   For AI coding agents (Claude Code, Codex...): [AGENTS.md](AGENTS.md).
 
 ## Use the program (nothing to install)

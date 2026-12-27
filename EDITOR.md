@@ -393,7 +393,7 @@ Abrir con **`Scenario Editor.bat`** (o `http://localhost:8765/scenario` con el s
 # Registro del juego
 **`Game Log.bat`** captura los mensajes internos del juego (los escribe con `OutputDebugString`, no en un archivo):
 déjalo abierto, abre el juego, reproduce el problema y ciérralo con Ctrl+C. Quedan en `logs/juego_<fecha>.log` y muestran,
-por ejemplo, qué región o archivo hace que un escenario no cargue. Detalles en `REVERSING_NOTAS.md`.
+por ejemplo, qué región o archivo hace que un escenario no cargue. Detalles en [docs/formats/REVERSING_NOTAS.md](docs/formats/REVERSING_NOTAS.md).
 
 # Abrir como programa (ventana propia)
 **`Editor (ventana).bat`** y **`Editor de escenarios (ventana).bat`** arrancan el servidor sin consola (si no está en marcha)
