@@ -192,11 +192,39 @@ def _enum(a, key, options, default=None):
     return v
 
 
+def _stamp(s):
+    """{file: (mtime, size)} of what a loaded scenario was read from, shared ScenarioDefaults included."""
+    files = list(s.external)
+    for d in (s.dir, os.path.join(s.dir, 'DisplayLibraries'), os.path.join(s.dir, 'game')):
+        if os.path.isdir(d):
+            files += [os.path.join(d, f) for f in os.listdir(d) if f.endswith('.xml')]
+    return {f: (os.stat(f).st_mtime_ns, os.path.getsize(f)) for f in files if os.path.exists(f)}
+
+
+def _forget_clean():
+    """Drops from memory everything without unsaved changes, so that it is read again from disk. All the scenarios at once:
+    they may share ScenarioDefaults documents. The Store alone would keep serving its open documents."""
+    st = scenario_core.STORE
+    for n, s in list(E.SCEN.items()):
+        if not E._dirty_of(s):
+            del E.SCEN[n]
+            _changed(n)
+    keep = st.dirty.union(*(s.paths for s in E.SCEN.values()))
+    st.revert([p for p in st.docs if p not in keep])
+
+
 def _scenario(a):
+    """The scenario, read again if its files changed on disk since it was loaded (unless it has unsaved changes)."""
     _use(a.get('game'))
     name = a['scenario']
     _scen_dir(STATE['game'], name)
-    return E.scenario(name), name
+    s = E.SCEN.get(name)
+    if s and not E._dirty_of(s) and getattr(s, 'mcp_stamp', None) != _stamp(s):
+        _forget_clean()
+    s = E.scenario(name)
+    if not hasattr(s, 'mcp_stamp'):
+        s.mcp_stamp = _stamp(s)
+    return s, name
 
 
 def _gui_up():
@@ -456,6 +484,7 @@ def t_save(a):
         _changed(name)
         if name in E.SCEN:
             E.scen_post('/api/scen/revert', {'name': name})
+        _forget_clean()      # revert only drops the changed documents
         return {'discarded': True}
     p = {'name': name, 'ignore_pack': bool(a.get('ignore_pack'))}
     if mode == 'new':
