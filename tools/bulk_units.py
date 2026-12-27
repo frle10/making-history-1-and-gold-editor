@@ -8,6 +8,7 @@ import math
 import random
 
 import scenario_core as sc
+import tech_units
 from scenario_core import prop, objs
 
 KINDS = {'land': ('Army', 'UNIT_TYPE_ARMY'), 'air': ('AirForce', 'UNIT_TYPE_AIR_FORCE'), 'navy': ('Fleet', 'UNIT_TYPE_NAVY')}
@@ -43,10 +44,10 @@ def targets(s, sel):
 def _allowed(s, country):
     """{kind: [templates]} the country may have: those not depending on research, or whose research is complete."""
     research = {prop(p, 'strName') for p in s.all_prefix('ResearchProj')}
-    done = set()
+    done = tech_units.by_default(s)
     pd = next((p for p in s.all('MEPlayerData') if prop(p, 'strOwner') == country), None)
     if pd is not None:
-        done = {prop(o, 'strProjectName') for o in pd.iter('object')
+        done |= {prop(o, 'strProjectName') for o in pd.iter('object')
                 if o.get('type') == 'ResearchProjectInitRef' and prop(o, 'eResearchState') == 'RESEARCH_COMPLETED'}
 
     def gate(n):
