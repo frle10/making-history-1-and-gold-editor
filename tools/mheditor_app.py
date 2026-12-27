@@ -110,7 +110,7 @@ def lang():
     try:
         return json.load(open(os.path.join(os.environ['MH_ROOT'], 'idioma.json')))['lang']
     except (OSError, ValueError, KeyError):
-        return 'es'
+        return 'en'
 
 
 def main():
@@ -154,7 +154,7 @@ def main():
         # with unsaved changes it asks; if accepted, the page does not ask again (beforeunload)
         if not Api.dirty:
             return True
-        if ask(TEXTS.get(lang(), TEXTS['es'])['ask']):
+        if ask(TEXTS.get(lang(), TEXTS['en'])['ask']):
             Api.dirty = False
             win.evaluate_js('window.mhSkipUnload = true')
             return True

@@ -30,9 +30,9 @@ DEFAULTS = {
     'game_name': '',               # hosted game to join ('' = the first one found)
     'country': 'Chile',            # nation (player name) the AI takes
     'name': 'AI',                  # name shown as the player's owner and in the chat: 'Chile(AI):'
-    'personality': 'Un estadista pragmático y cordial que defiende los intereses de su nación.',
-    'goals': 'Sobrevivir, prosperar y mantener buenas relaciones con los demás jugadores humanos.',
-    'language': 'es',
+    'personality': 'A pragmatic and cordial statesman who defends the interests of their nation.',
+    'goals': 'Survive, prosper and keep good relations with the other human players.',
+    'language': 'English',         # language of the chat, as a name: it goes into the prompts as is
     'poll_seconds': 5,
     'auto_end_turn': True,         # end our turn every turn (the game waits for every player)
     'autopilot': True,             # research, production, new units and popups run locally, like a CPU nation
@@ -1194,7 +1194,7 @@ cuenta comercio (propose comercio: das lo que te sobra a cambio de lo que te fal
 (propose ayuda) a tus aliados en guerra; si te falta algo, pídelo (ayuda con request). Si estás en guerra o un \
 aliado te pide tropas, pasa la producción a armamento (production con rest Armaments y poca investigación) y \
 refuerza tus fuerzas (build_forces). Si recibes ayuda (aid) o te ceden territorio, agradécelo en el chat y mejora las relaciones con ese país (improve_relations).
-En las herramientas usa los nombres de países del juego, en inglés (Turkey, Germany, United Kingdom), aunque en el chat hables en español.
+En las herramientas usa los nombres de países del juego, en inglés (Turkey, Germany, United Kingdom), aunque en el chat hables en otro idioma.
 Alianzas: cada alianza indica su líder. Si estás en una alianza, la opinión de su líder \
 pesa más que la de los demás: si el líder te pide declarar una guerra o mandar tropas (reforzar tus fuerzas, dar \
 acceso militar), en general obedece, salvo que sea claramente suicida para tu país.

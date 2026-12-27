@@ -382,7 +382,7 @@ Abrir con **`Scenario Editor.bat`** (o `http://localhost:8765/scenario` con el s
   `mh_type` pregunta qué es. Las regiones actualizan sus datos por nombre (la geometría nueva se crea en el editor de mapa).
 - **Compatibilidad con el mapa…**: compara el escenario con un regionpack. Quita las regiones que el mapa no tiene (su contenido vuelve a la región de la que salieron, según las ciudades y el changelog) y añade las del mapa que le faltan (desde su vecina, con población proporcional al área). Elegir un regionpack sin regiones añadidas (p. ej. «Worldold») devuelve el escenario a la configuración original. Un escenario que no cuadra con su mapa **no carga en el juego**.
 - Al **Instalar** un regionpack, el editor de mapa avisa de los escenarios que lo usan y no cuadran con él; al guardar una región nueva, avisa si algún escenario se saltó por tener cambios sin guardar.
-- **Idioma**: selector Español / English en la barra de los tres editores (`tools/editor/i18n.js`). Las traducciones están en
+- **Idioma**: inglés por defecto; selector English / Español en la barra de los tres editores (`tools/editor/i18n.js`). Las traducciones están en
   `tools/editor/i18n_en.json` (textos fijos y mensajes del servidor) y en `i18n.js` (patrones para textos con datos, p. ej.
   «12 regiones · 3 históricas»). Tras añadir textos nuevos: `python tools/i18n_extract.py` lista los que faltan por traducir.
 - **Recargar / salir**: al recargar, los editores descartan lo no guardado y leen los archivos guardados. Si hay cambios sin

@@ -951,7 +951,7 @@ class Handler(BaseHTTPRequestHandler):
                         PROJECT.clear_history()
                 return self.send(200, {'save_history': editor_core.SAVE_HISTORY})
             if u.path == '/api/lang':
-                lang = payload.get('lang') if payload.get('lang') in ('en', 'ru') else 'es'
+                lang = payload.get('lang') if payload.get('lang') in ('es', 'ru') else 'en'
                 json.dump({'lang': lang}, open(os.path.join(ROOT, 'idioma.json'), 'w'))
                 return self.send(200, {'lang': lang})
             if u.path == '/api/minimap/import':
