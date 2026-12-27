@@ -129,6 +129,7 @@ def main():
     put('requirements.txt', REQ)
     put('.gitignore', GITIGNORE)
     put('compilar_exe.bat', COMPILAR)
+    shutil.copytree(os.path.join(ROOT, '.github'), os.path.join(OUT, '.github'))      # checks of the pull requests
     put('.github/workflows/build.yml', WORKFLOW)
     print('Listo: %s  (%d archivos de código y documentos)' % (OUT, n))
     print('Siguiente: cd "%s" && git init && git add . && git commit -m "Primera versión" && git branch -M main' % OUT)
