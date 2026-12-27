@@ -4,7 +4,8 @@ that research (and its prerequisites) is marked as completed in its MEPlayerData
 Unit → research link, taken from the scenario's own data (MH1 and Gold):
 UnitTemplate.strName == FactoryOutputUnit.strUnitType → FactoryOutputUnit.strName → the ResearchProj* whose
 ResearchFactoryOutputAvailableData.strFactoryOutputName names it. An output with bAvailableByDefault=true needs nothing.
-Prerequisites: ResearchProjectPreReq.strProjectName (chained). Nothing is written until «Guardar»; undo() undoes the last apply().
+Prerequisites: ResearchProjectPreReq.strProjectName (chained). Research with bCompletedByDefault=true is completed for every
+country, so it is never missing. Nothing is written until «Guardar»; undo() undoes the last apply().
 """
 import xml.etree.ElementTree as ET
 
@@ -36,6 +37,11 @@ def _player(s, country):
     return next((p for p in s.all('MEPlayerData') if prop(p, 'strOwner') == country), None)
 
 
+def by_default(s):
+    """Research every country starts with (bCompletedByDefault), without a ResearchProjectInitRef of its own."""
+    return {prop(p, 'strName') for p in s.all_prefix('ResearchProj') if prop(p, 'bCompletedByDefault') == 'true'}
+
+
 def _done(pd):
     return {prop(o, 'strProjectName') for o in (pd.iter('object') if pd is not None else ())
             if o.get('type') == 'ResearchProjectInitRef' and prop(o, 'eResearchState') == DONE}
@@ -59,6 +65,7 @@ def _closure(p, pre, have):
 def plan(s, countries):
     """[{'country', 'units': [templates without technology], 'techs': [research to add, prerequisites first]}]."""
     unlock, pre = _links(s)
+    default = by_default(s)
     units = {}
     for t in GROUPS:
         for g in s.all(t):
@@ -70,7 +77,7 @@ def plan(s, countries):
         pd = _player(s, c)
         if pd is None:
             continue
-        have = _done(pd)
+        have = default | _done(pd)
         missing, techs = [], []
         for t in sorted(units.get(c, ())):
             cands = unlock.get(t)

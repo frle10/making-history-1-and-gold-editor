@@ -446,7 +446,7 @@ def extras(s, data, pm, owner, nat, rp, notes, warns):
         except ValueError as e:
             warns.append('AVISO ejército de %s: %s' % (nat[t], e))
     notes.append('%d ejércitos iniciales (infantería, caballería y artillería según el desarrollo de EU4)' % armies)
-    import tech_units        # units of research completed by default still need it in the player's list for the validator
+    import tech_units        # the armies' units need their research completed in the player's list (unless completed by default)
     tech_units.apply(s, tech_units.plan(s, [nat[t] for t in tags]))
 
     # alliances: EU4 alliances, unions, vassals and non-tributary dependencies joined in blocs led by the biggest member
