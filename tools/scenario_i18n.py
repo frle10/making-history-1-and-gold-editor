@@ -1004,6 +1004,71 @@ def _client_dict(lg):
     return _CLIENT_DICT[lg]
 
 
+_PAGE = {}
+
+
+def _page_rules(lg):
+    """(texts, sentences with {} holes, phrases) of editor/i18n_<lg>.json, in the order i18n.js tries them."""
+    if lg not in _PAGE:
+        d = {k: v for k, v in _client_dict(lg).items() if v}
+        fixed, ends = lambda k: len(k.replace('{}', '')), lambda k: k.startswith('{}') + k.endswith('{}')
+        shapes = sorted((k for k in d if '{}' in k and k != '{} de {}'), key=lambda k: (ends(k), -fixed(k)))   # «{} de {}»: only numbers
+        phrases = sorted((k for k in d if '{}' not in k and len(k.split()) >= 3), key=len, reverse=True)
+        edge = lambda k: ('(?<!\\w)' if k[0].isalnum() else '') + re.escape(k) + ('(?!\\w)' if k[-1].isalnum() else '')
+        _PAGE[lg] = (d, [(max(k.split('{}'), key=len), re.compile('(.*?)'.join(re.escape(x) for x in k.split('{}')), re.S), d[k],
+                          fixed(k) if ends(k) == 2 else 0) for k in shapes],
+                     [(k, re.compile(edge(k)), d[k]) for k in phrases])
+    return _PAGE[lg]
+
+
+def page_text(s, lg='en'):
+    """What the scenario editor shows for a server text: the rules of i18n.js (tr) with editor/i18n_<lg>.json, for the clients
+    that do not run it (mh_mcp.py)."""
+    d, shapes, phrases = _page_rules(lg)
+
+    def covered(x):      # characters of x the phrases cover, without counting any twice
+        n = 0
+        for k, rx, _to in phrases:
+            if k in x:
+                x, hits = rx.subn('\0', x)
+                n += hits * len(k)
+        return n
+
+    def by_phrases(x):
+        for k, rx, to in phrases:
+            if k in x:
+                x = rx.sub(lambda _m, to=to: to, x)
+        return x
+
+    def whole(x, slots=True):
+        if x in d:
+            return d[x]
+        for part, rx, to, loose in shapes if slots else ():
+            m = rx.fullmatch(x) if part in x else None
+            # holes at both ends: only if the fixed text is a good part of it and the known phrases do not cover more
+            if not m or loose and (loose < len(x) / 4 or covered(x) > loose):
+                continue
+            holes = [page_text(g, lg) for g in m.groups()]
+            n = iter(range(len(holes)))
+            return re.sub(r'\{(\d*)\}', lambda h: holes[int(h.group(1)) - 1 if h.group(1) else next(n)], to)
+        return None
+    if not s.strip():
+        return s
+    parts = re.split(r'(\s*\n\s*|(?<=[.?!…])\s+)', s)      # sentences: a hole would swallow the following ones
+    r = whole(s, slots=len(parts) == 1)
+    if r is None and len(parts) > 1:
+        out, run, hit = [], '', False       # the sentences without a translation of their own are joined: a phrase may span two
+        for p in parts:
+            w = whole(p) if p.strip() else None
+            if w is None:
+                run += p
+            else:
+                out += [by_phrases(run), w]
+                run, hit = '', True
+        r = ''.join(out) + by_phrases(run) if hit else whole(s)
+    return by_phrases(s) if r is None else r
+
+
 KEEP = {'label', 'id', 'file', 'type', 'name', 'country', 'a', 'b', 'targets', 'trig_a', 'trig_b', 'date', 'expires', 'region_list', 'sid',
         'units', 'nations', 'display', 'title', 'desc', 'ai', 'when', 'colors', 'dirty'}
 KEEP_DEEP = {'title', 'desc', 'ai', 'when', 'colors', 'dirty', 'nations', 'units', 'targets', 'trig_a', 'trig_b'}   # player texts and data

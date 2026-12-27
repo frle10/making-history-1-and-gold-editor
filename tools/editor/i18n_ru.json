@@ -5606,5 +5606,11 @@
   "{}: los valores deben ser {}": "{}: значения должны быть {}",
   "{rasgo: número}": "{черта: число}",
   "caracteres de IA: se espera una lista de filas {country, values, …}": "характер ИИ: ожидается список строк {country, values, …}",
-  "el bloque: se espera una lista de países": "блок: ожидается список стран"
+  "el bloque: se espera una lista de países": "блок: ожидается список стран",
+  "{} de {}: no existe el país «{}»": "{} — {}: страны «{}» не существует",
+  "{} unidad(es) sin {}: falta su entrada en {}/{} (SpriteRefName al Sprite de su modelo): {}": "Подразделений: {}, нет: {}; отсутствует запись в {}/{} (SpriteRefName на Sprite модели): {}",
+  "{} unidad(es) sin {}: falta su entrada en {}/{} (SpriteRefName «Infantry Base»): {}": "Подразделений: {}, нет: {}; отсутствует запись в {}/{} (SpriteRefName «Infantry Base»): {}",
+  "modelo en el mapa": "модель на карте",
+  "{} unidad(es) sin {}: falta su entrada en DisplayLibraries del juego/{} (SpriteRefName al Sprite de su modelo): {}": "Подразделений: {}, нет: {}; отсутствует запись в DisplayLibraries игры/{} (SpriteRefName на Sprite модели): {}",
+  "Evento {}: solo salta si {} se rinde por completo («{}»); si otros eventos reparten su territorio, puede no saltar nunca": "Событие {}: срабатывает, только если {} полностью капитулирует («{}»); если другие события разделят его территорию, оно может никогда не сработать"
 }
