@@ -11,6 +11,7 @@ import http.server
 import json
 import os
 import queue
+import re
 import shutil
 import subprocess
 import sys
@@ -231,6 +232,9 @@ def run(a, scratch):
         t = c.call('read_scenario_file', scenario=name, path='gamestate.xml', max_bytes=10 ** 7)
         assert len(t['text']) <= 32000, len(t['text'])
         assert len(v['issues']) <= 100 and 'list_id' in v
+        # messages in English (texts of the scenario itself, in «», may be in any language)
+        es = [i['msg'] for i in v['issues'] if re.search(r'[áéíóúñ¿¡]|\b(que|tiene|existe|sin|del|partida|juego|falta|modelo|evento)\b', re.sub('«.*?»', '', i['msg']))]
+        assert not es, 'messages in Spanish: %s' % es[:3]
         c.call('check_conversion', scenario=name)
         print('read-only tools: ok (%s: %d errors, %d warnings)' % (name, v['errors'], v['warnings']))
         # files changed on disk by another program: read again, without a discard

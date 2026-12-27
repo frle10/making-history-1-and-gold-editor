@@ -5496,5 +5496,11 @@
   "{}: los valores deben ser {}": "{}: the values must be {}",
   "{rasgo: número}": "{trait: number}",
   "caracteres de IA: se espera una lista de filas {country, values, …}": "AI character: a list of rows {country, values, …} is expected",
-  "el bloque: se espera una lista de países": "the bloc: a list of countries is expected"
+  "el bloque: se espera una lista de países": "the bloc: a list of countries is expected",
+  "{} de {}: no existe el país «{}»": "{} of {}: the country «{}» does not exist",
+  "{} unidad(es) sin {}: falta su entrada en {}/{} (SpriteRefName al Sprite de su modelo): {}": "{} unit(s) without {}: its entry is missing in {}/{} (SpriteRefName to the Sprite of its model): {}",
+  "{} unidad(es) sin {}: falta su entrada en {}/{} (SpriteRefName «Infantry Base»): {}": "{} unit(s) without {}: its entry is missing in {}/{} (SpriteRefName «Infantry Base»): {}",
+  "modelo en el mapa": "a model on the map",
+  "{} unidad(es) sin {}: falta su entrada en DisplayLibraries del juego/{} (SpriteRefName al Sprite de su modelo): {}": "{} unit(s) without {}: its entry is missing in game DisplayLibraries/{} (SpriteRefName to the Sprite of its model): {}",
+  "Evento {}: solo salta si {} se rinde por completo («{}»); si otros eventos reparten su territorio, puede no saltar nunca": "Event {}: only fires if {} fully surrenders («{}»); if other events split up its territory, it may never fire"
 }

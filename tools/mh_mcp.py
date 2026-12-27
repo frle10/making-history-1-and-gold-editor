@@ -266,7 +266,7 @@ def _issues(s, kind, prefix='', object_id=None):
         names, adj, note = pm.sea, pm.nb, None
     except ValueError as e:
         names = adj = None
-        note = 'map checks skipped: %s' % e
+        note = 'map checks skipped: %s' % _en(str(e))
     return E.scenario_issues(s, names, adj, object_id), note
 
 
@@ -291,9 +291,11 @@ def _hold(name, issues, kind, prefix, object_id):
 
 
 def _en(s):
-    """English only for whole sentences scenario_i18n knows; the rest stays Spanish (phrase-by-phrase gives mixed text)."""
+    """English: the sentences scenario_i18n knows, else the page's dictionary (what the scenario editor shows for that text)."""
     t = scenario_i18n.L_msg(s) if isinstance(s, str) else s
-    return dict(scenario_i18n.PHRASES).get(s, s) if t == s else t
+    if t != s or not s:
+        return t
+    return dict(scenario_i18n.PHRASES).get(s) or scenario_i18n.page_text(s)
 
 
 def _page(a, key, default, most=MAX_LIST):
@@ -802,7 +804,7 @@ def _call(name, args):
     try:
         res, err = TOOLS[name][3](_args(TOOLS[name][1], args)), False
     except (ValueError, OSError) as e:
-        res = scenario_i18n.L_msg(str(e)) if scenario_i18n else str(e)
+        res = _en(str(e)) if scenario_i18n else str(e)
     except (Exception, SystemExit) as e:          # one bad call never ends the server
         traceback.print_exc()
         res = '%s: %s' % (type(e).__name__, e)
